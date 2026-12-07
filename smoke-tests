@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+case "${1:-}" in staging|prod) ;; *) echo 'Unknown target' >&2; exit 2;; esac
+test -s "env/$1/release.txt"
+cmp dist/release.txt "env/$1/release.txt"
+echo "SMOKE $1 OK"

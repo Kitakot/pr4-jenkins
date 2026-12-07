@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+case "${1:-}" in staging|prod) ;; *) echo 'Unknown target' >&2; exit 2;; esac
+mkdir -p "env/$1"
+cp dist/release.txt "env/$1/release.txt"
+echo "DEPLOY $1 OK"

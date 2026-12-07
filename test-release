@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+revision=$(git rev-parse HEAD)
+grep -Fx 'app=portfel' dist/release.txt
+grep -Fx "build=${BUILD_NUMBER:?}" dist/release.txt
+grep -Fx "commit=$revision" dist/release.txt
+echo 'TEST OK'

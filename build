@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+mkdir -p dist
+revision=$(git rev-parse HEAD)
+printf 'app=portfel\nbuild=%s\ncommit=%s\n' "${BUILD_NUMBER:?}" "$revision" > dist/release.txt
+cat dist/release.txt
